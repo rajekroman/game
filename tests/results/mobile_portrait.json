@@ -1,0 +1,161 @@
+{
+  "title_visible": true,
+  "brief": {
+    "title": "Chlum po dešti",
+    "tasks": 3,
+    "goal": "Vybuduj nejlepší sbírku vltavínů a doraz do KD Slávie na akci Na zelené vlně."
+  },
+  "initial": {
+    "mode": "playing",
+    "level": "chlum",
+    "objective": "Promluv s Václavem",
+    "zoom": 1.5,
+    "heat": 0,
+    "stones": 0,
+    "completed": 0,
+    "player": {
+      "x": 310,
+      "y": 1020
+    },
+    "runtime": {
+      "permit": false,
+      "found": 0
+    },
+    "boss": null
+  },
+  "controls": true,
+  "dialog": true,
+  "after_dialog": {
+    "mode": "playing",
+    "level": "chlum",
+    "objective": "Najdi vltavíny 0/4",
+    "zoom": 1.5,
+    "heat": 0,
+    "stones": 0,
+    "completed": 0,
+    "player": {
+      "x": 260,
+      "y": 972
+    },
+    "runtime": {
+      "permit": true,
+      "found": 0
+    },
+    "boss": null
+  },
+  "dig_open": true,
+  "chlum_after_dig": {
+    "mode": "playing",
+    "level": "chlum",
+    "objective": "Najdi vltavíny 1/4",
+    "zoom": 1.5,
+    "heat": 0,
+    "stones": 1,
+    "completed": 0,
+    "player": {
+      "x": 520,
+      "y": 822
+    },
+    "runtime": {
+      "permit": true,
+      "found": 1
+    },
+    "boss": null
+  },
+  "identify_open": true,
+  "nesmen": {
+    "mode": "playing",
+    "level": "nesmen",
+    "objective": "Díry 1/3 · zahrabáno 1/3",
+    "zoom": 1.5,
+    "heat": 0,
+    "stones": 1,
+    "completed": 0,
+    "player": {
+      "x": 530,
+      "y": 862
+    },
+    "runtime": {
+      "permit": true,
+      "dug": 1,
+      "buried": 1,
+      "open": 0
+    },
+    "boss": null
+  },
+  "danger": {
+    "mode": "playing",
+    "level": "besednice",
+    "objective": "Najdi stopy 0/3",
+    "zoom": 1.5,
+    "heat": 26.55,
+    "stones": 0,
+    "completed": 0,
+    "player": {
+      "x": 800,
+      "y": 600
+    },
+    "runtime": {
+      "clues": 0,
+      "hedgehogDug": false,
+      "theftShown": false,
+      "bossStarted": true,
+      "bossDefeated": false
+    },
+    "boss": {
+      "active": true,
+      "phase": "windup",
+      "hits": 0
+    }
+  },
+  "boss_done": {
+    "mode": "playing",
+    "level": "besednice",
+    "objective": "Najdi stopy 0/3",
+    "zoom": 1.5,
+    "heat": 26.183000000000003,
+    "stones": 1,
+    "completed": 0,
+    "player": {
+      "x": 700,
+      "y": 650
+    },
+    "runtime": {
+      "clues": 0,
+      "hedgehogDug": false,
+      "theftShown": false,
+      "bossStarted": true,
+      "bossDefeated": true
+    },
+    "boss": {
+      "active": false,
+      "phase": "recover",
+      "hits": 3
+    }
+  },
+  "malse": {
+    "mode": "playing",
+    "level": "malse",
+    "objective": "Dokumenty 0/3",
+    "zoom": 1.5,
+    "heat": 0,
+    "stones": 0,
+    "completed": 0,
+    "player": {
+      "x": 520,
+      "y": 1060
+    },
+    "runtime": {
+      "documents": 0,
+      "bossStarted": false,
+      "bossDefeated": false,
+      "enteredSlavie": false
+    },
+    "boss": null
+  },
+  "jury_enabled": true,
+  "result_visible": true,
+  "result_title": "Hlavní cena Zelené vlny",
+  "errors": [],
+  "console_errors": []
+}

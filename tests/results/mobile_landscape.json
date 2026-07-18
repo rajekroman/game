@@ -1,0 +1,51 @@
+{
+  "levels": [
+    {
+      "level": "chlum",
+      "zoom": 1.5,
+      "controls": true,
+      "canvas": {
+        "w": 844,
+        "h": 390
+      }
+    },
+    {
+      "level": "locenice",
+      "zoom": 1.5,
+      "controls": true,
+      "canvas": {
+        "w": 844,
+        "h": 390
+      }
+    },
+    {
+      "level": "nesmen",
+      "zoom": 1.5,
+      "controls": true,
+      "canvas": {
+        "w": 844,
+        "h": 390
+      }
+    },
+    {
+      "level": "besednice",
+      "zoom": 1.5,
+      "controls": true,
+      "canvas": {
+        "w": 844,
+        "h": 390
+      }
+    },
+    {
+      "level": "malse",
+      "zoom": 1.5,
+      "controls": true,
+      "canvas": {
+        "w": 844,
+        "h": 390
+      }
+    }
+  ],
+  "movement_changed": true,
+  "errors": []
+}

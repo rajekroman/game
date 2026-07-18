@@ -1,0 +1,35 @@
+LOVEC VLTAVÍNŮ: NA ZELENÉ VLNĚ — FULL RELEASE 7.0
+
+STATUS
+- kompletní samostatná webová hra
+- připraveno pro nový GitHub repozitář a GitHub Pages
+- engine: Canvas 2D / vanilla JavaScript
+- externí runtime závislosti: 0
+- service worker: nepoužit, aby se neudržovala stará verze hry
+
+OBSAH
+- levely: 5
+- unikátní vizuální profily postav: 8
+- hudební stopy: 5
+- kamera: 1.5×
+- soubory projektu před zabalením: 26
+- rozbalená velikost: 5,472,630 B
+
+VALIDACE
+- node --check game.js: PASS
+- manifest JSON: PASS
+- HTML ID kontrakt: PASS
+- duplicitní HTML ID: 0
+- lokální assety: PASS
+- WAV hlavičky: PASS
+- generické cube objekty: 0
+- briefingy: 5/5
+- mobilní portrait runtime: PASS
+- mobilní landscape runtime: PASS
+- snapshot save/restore: PASS
+- kritický příběhový průchod: PASS
+- oba bossové a danger systém: PASS
+- finální porota: PASS
+- runtime errors v provedených testech: 0
+
+Podrobnosti: QA_REPORT.md

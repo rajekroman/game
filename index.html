@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1510">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lovec vltavínů">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="Mobilní arkádová hra o hledání nejlepších jihočeských vltavínů a cestě na akci Na zelené vlně v KD Slávie.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Lovec vltavínů: Na zelené vlně</title>
+</head>
+<body>
+<main id="app">
+  <canvas id="gameCanvas" aria-label="Herní plocha"></canvas>
+
+  <section id="hud" class="hud hidden" aria-live="polite">
+    <div class="hud-row">
+      <div class="mission-panel">
+        <span id="levelNumber" class="level-number">1</span>
+        <div class="mission-copy">
+          <small id="locationLabel">CHLUM</small>
+          <strong id="objectiveLabel">Promluv s Václavem</strong>
+        </div>
+      </div>
+      <div class="hud-tools">
+        <div class="collection-chip" aria-label="Počet kamenů"><span>◆</span><b id="stoneCount">0</b></div>
+        <button id="soundButton" class="icon-button" type="button" aria-label="Zvuk">♫</button>
+        <button id="pauseButton" class="icon-button" type="button" aria-label="Pauza">Ⅱ</button>
+      </div>
+    </div>
+    <div id="dangerPanel" class="danger-panel">
+      <span>NEBEZPEČÍ</span><i><em id="dangerFill"></em></i><strong id="dangerState">KLID</strong>
+    </div>
+    <div id="bossPanel" class="boss-panel hidden">
+      <small>HROZBA</small><strong id="bossName">KRYSTALOVÝ KAREL</strong>
+      <i><em id="bossFill"></em></i><span id="bossPhase">STOPUJ HO</span>
+    </div>
+    <div id="comboBadge" class="combo-badge hidden">KOMBO ×2</div>
+    <div id="contextHint" class="context-hint hidden">Přibliž se</div>
+    <div id="toast" class="toast"></div>
+  </section>
+
+  <section id="touchControls" class="touch-controls hidden" aria-label="Dotykové ovládání">
+    <div id="joystick" class="joystick"><div id="joystickKnob" class="joystick-knob"></div></div>
+    <button id="actionButton" class="action-button" type="button"><span id="actionIcon">◉</span><small id="actionLabel">ROZHLÉDNOUT</small></button>
+  </section>
+
+  <section id="titleScreen" class="screen visible title-screen">
+    <div class="title-landscape" aria-hidden="true">
+      <div class="sun-disc"></div><div class="distant-hills"></div><div class="title-field"></div><div class="title-stone">◆</div>
+    </div>
+    <div class="title-content">
+      <p class="eyebrow">JIŽNÍ ČECHY · SBĚRATELSKÁ VÝPRAVA</p>
+      <h1>Lovec<br>vltavínů</h1>
+      <p class="title-subtitle">Nasbírej nejlepší kolekci a doraz na Na zelené vlně</p>
+      <button id="newGameButton" class="primary-button title-play" type="button">NOVÁ VÝPRAVA</button>
+      <button id="continueButton" class="secondary-button hidden" type="button">POKRAČOVAT</button>
+      <div class="title-links"><button id="helpButton" class="text-button" type="button">Jak se hraje</button><button id="recordsButton" class="text-button" type="button">Rekordy</button></div>
+      <small class="version">Full Release 7.0</small>
+    </div>
+  </section>
+
+  <section id="briefScreen" class="screen">
+    <article class="brief-card">
+      <p id="briefKicker" class="eyebrow">LEVEL 1 / 5</p>
+      <h2 id="briefTitle">Chlum po dešti</h2>
+      <p id="briefContext" class="brief-context"></p>
+      <div class="brief-section"><span>PROČ</span><p id="briefReason"></p></div>
+      <div class="brief-section"><span>ÚKOLY</span><ol id="briefTasks"></ol></div>
+      <div class="expedition-goal"><span>HLAVNÍ CÍL HRY</span><strong>Vybuduj nejlepší sbírku vltavínů a doraz do KD Slávie na akci Na zelené vlně.</strong></div>
+      <button id="startLevelButton" class="primary-button" type="button">VSTOUPIT DO LOKALITY</button>
+    </article>
+  </section>
+
+  <section id="dialogScreen" class="screen overlay-screen">
+    <article class="dialog-card">
+      <div id="dialogPortrait" class="dialog-portrait"></div>
+      <div class="dialog-copy"><p id="dialogName" class="eyebrow"></p><p id="dialogText"></p></div>
+      <button id="dialogContinueButton" class="primary-button" type="button">POKRAČOVAT</button>
+    </article>
+  </section>
+
+  <section id="digScreen" class="screen overlay-screen">
+    <article class="mini-card">
+      <p class="eyebrow">KOPÁNÍ</p><h2>Najdi správný rytmus</h2>
+      <p id="digDescription">Klepni, když se ukazatel nachází v zeleném pásmu.</p>
+      <div class="dig-meter"><div id="digSweetZone"></div><div id="digMarker"></div></div>
+      <div id="digHits" class="dig-hits">◇ ◇ ◇</div>
+      <button id="digButton" class="primary-button" type="button">KOPNOUT</button>
+    </article>
+  </section>
+
+  <section id="identifyScreen" class="screen overlay-screen">
+    <article class="mini-card">
+      <p class="eyebrow">RYCHLÉ URČENÍ</p><div id="sampleStone" class="sample-stone">◆</div>
+      <h2 id="sampleTitle">Zelený vzorek</h2><p id="sampleText"></p>
+      <div class="button-pair"><button id="realButton" class="primary-button" type="button">VLTAVÍN</button><button id="glassButton" class="secondary-button" type="button">SKLO</button></div>
+    </article>
+  </section>
+
+  <section id="theftScreen" class="screen overlay-screen">
+    <article class="theft-card"><p class="eyebrow">POZOR</p><h2>Ježek zmizel!</h2><p>Krystalový Karel ti vytrhl vzácný besednický ježek. Sleduj jeho pohyb, vyhýbej se svítilně a chyť ho ve chvíli, kdy se po sprintu zastaví.</p><button id="theftContinueButton" class="primary-button" type="button">ZAČÍT HONIČKU</button></article>
+  </section>
+
+  <section id="levelCompleteScreen" class="screen">
+    <article class="complete-card"><p class="eyebrow">LOKALITA DOKONČENA</p><h2 id="completeTitle"></h2><p id="completeText"></p><div id="completeStats" class="complete-stats"></div><button id="nextLevelButton" class="primary-button" type="button">POKRAČOVAT</button></article>
+  </section>
+
+  <section id="juryScreen" class="screen">
+    <article class="jury-card"><p class="eyebrow">KD SLÁVIE · NA ZELENÉ VLNĚ</p><h2>Vyber tři nejlepší vltavíny</h2><p>Porota hodnotí vzácnost, kvalitu, původ a pestrost lokalit.</p><div id="juryList" class="jury-list"></div><div class="jury-footer"><strong id="juryCount">0 / 3</strong><button id="juryConfirmButton" class="primary-button" type="button" disabled>PŘEDSTAVIT SBÍRKU</button></div></article>
+  </section>
+
+  <section id="resultScreen" class="screen">
+    <article class="result-card"><p class="eyebrow">VÝSLEDEK AKCE NA ZELENÉ VLNĚ</p><h2 id="resultTitle"></h2><div class="score-circle"><strong id="resultScore">0</strong><span>BODŮ</span></div><p id="resultText"></p><div id="resultStats" class="result-stats"></div><button id="playAgainButton" class="primary-button" type="button">NOVÁ VÝPRAVA</button></article>
+  </section>
+
+  <section id="pauseScreen" class="screen overlay-screen"><article class="mini-card"><p class="eyebrow">PAUZA</p><h2>Výprava čeká</h2><button id="resumeButton" class="primary-button" type="button">POKRAČOVAT</button><button id="saveMenuButton" class="secondary-button" type="button">ULOŽIT A ODEJÍT</button></article></section>
+
+  <section id="helpScreen" class="screen"><article class="help-card"><p class="eyebrow">OVLÁDÁNÍ</p><h2>Jeden joystick, jedno tlačítko</h2><div class="help-grid"><div><b>1</b><strong>Pohyb</strong><p>Táhni levým joystickem. Kamera je přiblížená o 50 %, proto se rozhlížej postupně.</p></div><div><b>2</b><strong>Akce</strong><p>Pravé tlačítko se mění podle situace: rozhlednutí, rozhovor, kopání, zahrabání nebo chycení bosse.</p></div><div><b>3</b><strong>Nebezpečí</strong><p>Svítilny a hlídky plní ukazatel. Po opuštění kuželu pozornost klesá.</p></div><div><b>4</b><strong>Sbírka</strong><p>Hledej kvalitní a vzácné kusy z různých lokalit. Tři nejlepší vystavíš ve Slávii.</p></div></div><button id="closeHelpButton" class="primary-button" type="button">ROZUMÍM</button></article></section>
+
+  <section id="recordsScreen" class="screen"><article class="records-card"><p class="eyebrow">NEJLEPŠÍ SBÍRKY</p><h2>Rekordy</h2><ol id="recordsList"></ol><button id="closeRecordsButton" class="primary-button" type="button">ZAVŘÍT</button></article></section>
+
+  <noscript><div class="noscript">Hra potřebuje zapnutý JavaScript.</div></noscript>
+</main>
+<script src="./game.js"></script>
+</body>
+</html>

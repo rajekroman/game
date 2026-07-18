@@ -1,0 +1,94 @@
+{
+  "save_before": {
+    "mode": "playing",
+    "level": "chlum",
+    "objective": "Najdi vltavíny 2/4",
+    "zoom": 1.5,
+    "heat": 0,
+    "stones": 6,
+    "completed": 0,
+    "player": {
+      "x": 310,
+      "y": 1020
+    },
+    "runtime": {
+      "permit": true,
+      "found": 2
+    },
+    "boss": null
+  },
+  "save_restored": {
+    "mode": "playing",
+    "level": "chlum",
+    "objective": "Najdi vltavíny 2/4",
+    "zoom": 1.5,
+    "heat": 0,
+    "stones": 6,
+    "completed": 0,
+    "player": {
+      "x": 310,
+      "y": 1020
+    },
+    "runtime": {
+      "permit": true,
+      "found": 2
+    },
+    "boss": null
+  },
+  "completes": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "briefs": [
+    {
+      "level": 2,
+      "brief": "Ločenice: písčitý bor",
+      "tasks": 3,
+      "reason_len": 135
+    },
+    {
+      "level": 3,
+      "brief": "Nesměň: lesní sondy",
+      "tasks": 3,
+      "reason_len": 140
+    },
+    {
+      "level": 4,
+      "brief": "Besednice: ježková vrstva",
+      "tasks": 3,
+      "reason_len": 116
+    },
+    {
+      "level": 5,
+      "brief": "Finále: Na zelené vlně",
+      "tasks": 3,
+      "reason_len": 157
+    }
+  ],
+  "dialog_visible": true,
+  "jury_visible": true,
+  "final_snapshot": {
+    "mode": "jury",
+    "level": "malse",
+    "objective": "Vstup do Slávie",
+    "zoom": 1.5,
+    "heat": 0,
+    "stones": 6,
+    "completed": 5,
+    "player": {
+      "x": 1510,
+      "y": 492
+    },
+    "runtime": {
+      "documents": 4,
+      "bossStarted": false,
+      "bossDefeated": true,
+      "enteredSlavie": true
+    },
+    "boss": null
+  },
+  "result": "Hlavní cena Zelené vlny",
+  "errors": []
+}
